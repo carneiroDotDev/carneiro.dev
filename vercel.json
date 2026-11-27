@@ -94,6 +94,11 @@
       "source": "/paris",
       "destination": "https://g.dev/credits/promo-fa725d42ad175357",
       "permanent": true
+    },
+    {
+      "source": "/paris-ws",
+      "destination": "https://codelabs.developers.google.com/codelabs/production-ready-ai-roadshow/1-building-a-multi-agent-system/building-a-multi-agent-system#0",
+      "permanent": true
     }
   ]
 }
