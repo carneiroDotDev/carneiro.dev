@@ -53,13 +53,13 @@ export default async function AboutPage() {
               knowledge-sharing and networking in cloud technologies ☁️
             </p>
           </div>
-          <div className="flex justify-center w-max-550 h-max-350">
+          <div className="flex justify-center w-full max-w-[500px] shrink-0">
             <Image
               src="/luizCarneiro.jpg"
               alt="Luiz Carneiro's photo"
-              className="rounded-sm shadow-lg bg-cover"
+              className="rounded-sm shadow-sm w-full h-auto object-cover"
               width={500}
-              height={1000}
+              height={375}
               priority
               quality={100}
             />
