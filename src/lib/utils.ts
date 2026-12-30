@@ -5,10 +5,7 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export const fetchUrl =
-  process.env.NODE_ENV === "development"
-    ? "http://localhost:3000/api"
-    : "https://www.carneiro.dev/api";
+export const fetchUrl = "/api";
 
 export type ResponseData = {
   category: string;
