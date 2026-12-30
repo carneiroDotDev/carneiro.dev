@@ -14,13 +14,13 @@ function Footer() {
   const [state, dispatch] = useActionState(createSubscriber, initinialState);
 
   const footerLinkStyles =
-    "text-gray-700 hover:text-gray-700 dark:text-gray-200 dark:hover:text-gray-300 hover:underline transition-all";
+    "text-muted-foreground hover:text-foreground hover:underline underline-offset-4 transition-colors duration-200";
 
   const socialIconStyles =
-    "w-6 h-6 text-gray-700 hover:text-gray-700 dark:text-gray-200 dark:hover:text-gray-300 hover:-translate-y-1 transition-all";
+    "w-6 h-6 text-muted-foreground hover:text-foreground hover:-translate-y-0.5 transition-[color,transform] duration-200";
 
   return (
-    <footer className="bg-gray-200 py-8 dark:bg-gray-800 mt-10">
+    <footer className="bg-secondary/60 border-t border-border py-8 mt-10">
       <div className="container mx-auto px-6 md:px-4">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
           <div className="space-y-4">
@@ -114,14 +114,12 @@ function Footer() {
                   name="email"
                   id="email"
                   placeholder="Your email"
-                  className="flex-1 dark:bg-black bg-white 
-                  placeholder:text-gray-600
-                  dark:placeholder:text-gray-200 text-black-900 dark:text-gray-200 focus:ring-0 focus:border-gray-300 dark:focus:border-gray-600 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm"
+                  className="flex-1 bg-card text-foreground placeholder:text-muted-foreground border border-input focus-visible:ring-1 focus-visible:ring-ring rounded-md"
                   defaultValue=""
                   aria-describedby="email-error"
                   autoComplete="email"
                 />
-                <Button className="cursor-pointer md:max-w-[100px] md:self-end hover:scale-105 transition-all">
+                <Button className="cursor-pointer md:max-w-[100px] md:self-end transition-colors active:scale-[0.98]">
                   Subscribe!
                 </Button>
               </div>

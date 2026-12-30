@@ -11,7 +11,7 @@ export default function TopCategories() {
           key={`${post.title}_categories`}
           variant="secondary"
           asChild
-          className="hover:scale-110 transition-all"
+          className="transition-colors duration-200 hover:bg-foreground hover:text-background active:scale-[0.98]"
         >
           <Link href={`${post.href}`}>{post.title}</Link>
         </Button>

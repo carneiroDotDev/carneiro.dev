@@ -23,24 +23,14 @@ export default function LatestPosts() {
           return (
             <article key={post.slug} className="text-wrap max-w-md my-6 group">
               <Link href={`/blog/${post.metaData.category}/${post.slug}`}>
-                <div className="bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-700 p-6 hover:shadow-md transition-shadow duration-200">
-                  <h2
-                    className="font-semibold py-2 mb-3 text-xl leading-7 group-hover:text-blue-400 text-gray-900 dark:text-gray-100"
-                    style={
-                      {
-                        viewTransitionName: "post-title",
-                      } as React.CSSProperties
-                    }
-                  >
+                <div className="bg-card text-card-foreground rounded-lg border border-border p-6 hover:border-foreground/25 hover:shadow-sm transition-[border-color,box-shadow] duration-200">
+                  <h2 className="font-semibold py-2 mb-3 text-xl leading-7 text-foreground group-hover:underline underline-offset-4 decoration-foreground/40">
                     {post.metaData.title}
                   </h2>
-                  <p
-                    className="text-md leading-7 my-4 text-gray-700 dark:text-gray-200 
-                  font-normal"
-                  >
+                  <p className="text-md leading-7 my-4 text-muted-foreground font-normal">
                     {post.metaData.summary}
                   </p>
-                  <p className="text-md text-gray-600 dark:text-gray-200 mt-4">
+                  <p className="text-sm font-mono tabular-nums text-muted-foreground mt-4">
                     {formattedDate}
                   </p>
                 </div>
