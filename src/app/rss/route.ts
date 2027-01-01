@@ -2,6 +2,15 @@ import { siteConfig } from "@/config/site";
 import { getBlogPosts } from "../blog/utils";
 import { baseUrl } from "../sitemap";
 
+function escapeXml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
 export async function GET() {
   const blogPosts = getBlogPosts();
 
@@ -15,9 +24,9 @@ export async function GET() {
     .map(
       (post) => `
     <item>
-        <title>${post.metaData.title}</title>
-        <link>${baseUrl}/blog/${post.metaData.category}/${post.slug}</link>
-        <description>${post.metaData.summary || ""}</description>
+        <title>${escapeXml(String(post.metaData.title ?? ""))}</title>
+        <link>${escapeXml(`${baseUrl}/blog/${post.metaData.category}/${post.slug}`)}</link>
+        <description>${escapeXml(String(post.metaData.summary ?? ""))}</description>
         <pubDate>${new Date(post.metaData.publishedAt).toUTCString()}</pubDate>
     </item>
         `
@@ -27,9 +36,9 @@ export async function GET() {
   const rss = `<?xml version="1.0" encoding="UTF-8" ?>
       <rss version="2.0">
           <channel>
-              <title>${siteConfig.name}</title>
-              <link>${baseUrl}</link>
-              <description>Luiz Carneiro's blog RSS feed with posts about programming, software development, and technology</description>
+              <title>${escapeXml(siteConfig.name)}</title>
+              <link>${escapeXml(baseUrl)}</link>
+              <description>Luiz Carneiro&apos;s blog RSS feed with posts about programming, software development, and technology</description>
               ${items}
           </channel>
       </rss>`;
