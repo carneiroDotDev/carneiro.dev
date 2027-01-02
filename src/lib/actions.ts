@@ -7,7 +7,11 @@ import { z } from "zod";
 
 const FormSchema = z.object({
   id: z.number(),
-  email: z.string().min(5, { message: "Email is required" }),
+  email: z
+    .string()
+    .trim()
+    .min(1, { message: "Email is required" })
+    .email({ message: "Please enter a valid email address" }),
   isSubscribed: z.boolean(),
 });
 
@@ -22,8 +26,9 @@ export async function createSubscriber(
   prevState: FormState,
   formData: FormData
 ) {
+  const rawEmail = formData.get("email");
   const validatedField = CreateSubscriber.safeParse({
-    email: formData.get("email") as string,
+    email: typeof rawEmail === "string" ? rawEmail : "",
   });
 
   if (!validatedField.success) {

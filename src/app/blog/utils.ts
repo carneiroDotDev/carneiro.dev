@@ -48,7 +48,7 @@ export function getPrivacyPolicy() {
 // display the date of the post
 export function formatDate(date: string, includeRelative = false) {
   const currentDate = new Date();
-  if (date && date.includes("T")) {
+  if (date && !date.includes("T")) {
     date = `${date}T00:00:00`;
   }
 
